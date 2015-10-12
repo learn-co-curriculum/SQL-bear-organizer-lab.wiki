@@ -50,6 +50,8 @@ def selects_all_bears_names_and_orders_in_alphabetical_order
   "SELECT bears.name FROM bears ORDER BY bears.name ASC;"
 end  
 ```
+Whenever we `ORDER BY` sql does `ASC` by default, but to clarify it for students we should write it out.
+
 
 ### Selecting all the bears names and ages that are alive in youngest to oldest order
 
@@ -59,6 +61,8 @@ def selects_all_bears_names_and_ages_that_are_alive_and_order_youngest_to_oldest
 end
 ```
 
+Here we are searching by a `boolean`. In our database the `TRUE` is represented as a `1`.
+
 ### Selecting the oldest bear
 
 ```ruby
@@ -67,13 +71,8 @@ def selects_oldest_bear_and_returns_name_and_age
 end
 ```
 
-### Selecting most prominent color
+`LIMIT 1` just returns one record/row from our database. This is a very powerful sql statement, by using this statement we will make our interaction time with our database way faster.
 
-```ruby
-def selects_most_prominent_color_and_returns_with_count
-  "SELECT bears.color, COUNT(bears.color) FROM bears GROUP BY bears.color ORDER BY COUNT(*) DESC LIMIT 1;"
-end
-```
 
 ### Selecting the bear that killed Tim
 
@@ -82,3 +81,5 @@ def selects_bear_that_killed_Tim
   "SELECT * FROM bears WHERE bears.name IS NULL;"
 end
 ```
+
+In sql, if the value of a cell is empty, we can use the `IS NULL` to query for that cell.
