@@ -39,3 +39,46 @@ INSERT INTO bears VALUES (8,null, 20, "M", "black", "aggressive", 0);
 
 ## Intro
 
++ We already have our `create` file, but let us talk about date types, especially `CHAR(1)` and `BOOLEAN`.
++ The most important about the `create` file is, we need to add `integers` without a quote, `booleans` as `1` and `0` and a non existing data as `null`.
+
+
+### Selecting all the bears names in alphabetical order
+
+```ruby
+def selects_all_bears_names_and_orders_in_alphabetical_order 
+  "SELECT bears.name FROM bears ORDER BY bears.name ASC;"
+end  
+```
+
+### Selecting all the bears names and ages that are alive in youngest to oldest order
+
+```ruby
+def selects_all_bears_names_and_ages_that_are_alive_and_order_youngest_to_oldest 
+  "SELECT bears.name, bears.age FROM bears WHERE alive='TRUE' ORDER BY bears.age ASC;"
+end
+```
+
+### Selecting the oldest bear
+
+```ruby
+def selects_oldest_bear_and_returns_name_and_age 
+  "SELECT bears.name, bears.age FROM bears ORDER BY bears.age DESC LIMIT 1;"
+end
+```
+
+### Selecting most prominent color
+
+```ruby
+def selects_most_prominent_color_and_returns_with_count
+  "SELECT bears.color, COUNT(bears.color) FROM bears GROUP BY bears.color ORDER BY COUNT(*) DESC LIMIT 1;"
+end
+```
+
+### Selecting the bear that killed Tim
+
+```ruby
+def selects_bear_that_killed_Tim 
+  "SELECT * FROM bears WHERE bears.name IS NULL;"
+end
+```
