@@ -71,7 +71,7 @@ def selects_oldest_bear_and_returns_name_and_age
 end
 ```
 
-`LIMIT 1` just returns one record/row from our database. This is a very powerful sql statement, by using this statement we will make our interaction time with our database way faster.
+`LIMIT 1` just returns one record/row from our database. This is a very powerful sql statement, by using this statement we will make our interaction time with our database faster. If we did pure Ruby and we had a table with millions of records, sql would return every each of them and then we would say something like `.first` but this sql statement will return us just that one row.
 
 
 ### Selecting the bear that killed Tim
